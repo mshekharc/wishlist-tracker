@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="406" viewBox="0 0 940 406" role="img" aria-labelledby="title desc">
+  <title id="title">Wishlist Tracker system overview</title>
+  <desc id="desc">The owner asks Claude Duet to query a local MCP server through Cloudflare's edge and cloudflared. The server uses SQLite. Collection jobs import Amazon wishlist and Keepa history, and send BUY alerts through ntfy.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#407487"/>
+    </marker>
+    <style>
+      .canvas { fill: #f4f8fa }
+      .service { fill: #fff; stroke: #8aa4af }
+      .local { fill: #e3f3ed; stroke: #588c7b }
+      text { font-family: system-ui, sans-serif; fill: #173645 }
+      .name { font-size: 19px; font-weight: 650 }
+      .detail { font-size: 15px; fill: #395565 }
+      .wire { fill: none; stroke: #407487; stroke-width: 2; marker-end: url(#arrow) }
+      @media (prefers-color-scheme: dark) {
+        .canvas { fill: #13232a }
+        .service { fill: #213640; stroke: #87a7b4 }
+        .local { fill: #193b34; stroke: #84b6a4 }
+        text { fill: #eff7fa }
+        .detail { fill: #c2d6dd }
+        .wire { stroke: #8fbac9 }
+        #arrow path { fill: #8fbac9 }
+      }
+    </style>
+  </defs>
+  <rect class="canvas" width="940" height="406" rx="16"/>
+  <g class="wire">
+    <path d="M196 69 H244"/>
+    <path d="M422 69 H474"/>
+    <path d="M652 69 H708"/>
+    <path d="M808 105 V157"/>
+    <path d="M714 197 H657"/>
+    <path d="M196 291 H215 V321 H244"/>
+    <path d="M196 359 H215 V321"/>
+    <path d="M335 281 V197 H474"/>
+    <path d="M422 321 H708"/>
+  </g>
+  <g text-anchor="middle">
+    <rect class="service" x="24" y="33" width="172" height="72" rx="10"/>
+    <text class="name" x="110" y="66">Wishlist owner</text>
+    <text class="detail" x="110" y="88">budget question</text>
+    <rect class="service" x="250" y="33" width="172" height="72" rx="10"/>
+    <text class="name" x="336" y="66">Claude Duet</text>
+    <text class="detail" x="336" y="88">MCP client</text>
+    <rect class="service" x="480" y="33" width="172" height="72" rx="10"/>
+    <text class="name" x="566" y="66">Cloudflare edge</text>
+    <text class="detail" x="566" y="88">HTTPS · port 443</text>
+    <rect class="local" x="714" y="33" width="198" height="72" rx="10"/>
+    <text class="name" x="813" y="66">cloudflared</text>
+    <text class="detail" x="813" y="88">outbound tunnel</text>
+    <rect class="local" x="714" y="163" width="198" height="68" rx="10"/>
+    <text class="name" x="813" y="193">MCP server</text>
+    <text class="detail" x="813" y="215">loopback · token auth</text>
+    <rect class="local" x="480" y="163" width="172" height="68" rx="10"/>
+    <text class="name" x="566" y="193">SQLite</text>
+    <text class="detail" x="566" y="215">prices, targets, events</text>
+    <rect class="service" x="24" y="267" width="172" height="48" rx="10"/>
+    <text class="name" x="110" y="298">Amazon.in</text>
+    <rect class="service" x="24" y="335" width="172" height="48" rx="10"/>
+    <text class="name" x="110" y="366">Keepa</text>
+    <rect class="local" x="250" y="281" width="172" height="80" rx="10"/>
+    <text class="name" x="336" y="316">Tracker jobs</text>
+    <text class="detail" x="336" y="339">collect and rank</text>
+    <text class="detail" x="401" y="186">import</text>
+    <text class="detail" x="562" y="309">qualifying BUY alerts</text>
+    <rect class="service" x="714" y="285" width="198" height="72" rx="10"/>
+    <text class="name" x="813" y="317">ntfy.sh</text>
+    <text class="detail" x="813" y="341">push to wishlist owner</text>
+  </g>
+</svg>
