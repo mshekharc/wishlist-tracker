@@ -27,6 +27,10 @@ Real Claude Duet sessions against the synthetic demo database. Every product and
 | --- | --- |
 | ![Duet picks the best buys that fit a ₹20,000 budget](docs/media/duet-budget.png) | ![Duet charts a one-year price history from the connector's data](docs/media/duet-history.png) |
 
+**Phone alerts from the free daily check** (`python tracker.py check` → ntfy; demo items):
+
+<img src="docs/media/phone-alerts.png" alt="ntfy push notifications on Android: a target hit and two new 1-year lows" width="360">
+
 
 ## Try the offline demo
 
