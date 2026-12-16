@@ -121,7 +121,7 @@ The first matching rule wins. The gap is `(current / low − 1) × 100`, rounded
 ## Connect Claude Duet over HTTPS
 
 1. Set `WT_DB_PATH` as above. Set `WT_MCP_TOKEN` in the server's process environment to a private, randomly generated URL-safe token. `python -c "import secrets; print(secrets.token_urlsafe(32))"` generates one locally.
-2. Run `python mcp_server.py --http`. Uvicorn listens on `127.0.0.1:8765`. Start the following tunnel command in another terminal with `cloudflared` installed.
+2. Run `python mcp_server.py --http`. Uvicorn listens on `127.0.0.1:8765`. Start the following tunnel command in another terminal with `cloudflared` installed. For a stable URL, run a named tunnel on another host and add `--host <private-ip>`: the server then listens on that private interface only, and the tunnel's ingress should set `httpHostHeader: 127.0.0.1:8765` so the DNS-rebinding check still passes.
 3. In claude.ai, open **Connectors → Add custom connector**. Enter the tunnel's printed HTTPS origin with `/mcp` appended. Choose **API key**, enter the raw token, and select **Authorization: Bearer** under **Send as**. Alternatively, use `/mcp?key=<URL-encoded-token>` and select **No sign-in**. Both methods require the server token.
 4. Connect and enable the tool in a conversation. Ask “What is the one-year low for the Demo 27-inch Monitor?” After a quick tunnel restarts, use its newly assigned URL. [Claude connector setup](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) · [Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 
@@ -201,7 +201,6 @@ Resumable batch ingestion, time-series normalization, relational schema design, 
 ## Roadmap
 
 - An Alexa skill for spoken deal queries.
-- A named Cloudflare Tunnel for a stable connector URL.
 - A daily scheduler for wishlist snapshots after the paid backfill.
 
 ## License

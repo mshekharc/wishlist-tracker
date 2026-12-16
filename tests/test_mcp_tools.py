@@ -224,3 +224,8 @@ def test_http_query_key(query, status):
     scope = {"type": "http", "method": "POST", "path": "/mcp", "query_string": query}
     assert _run_asgi_sync(guarded, scope)[0]["status"] == status
     assert reached == (["/mcp"] if status == 204 else [])
+
+
+def test_http_host_defaults_to_loopback():
+    assert mcp_server.parse_args(["--http"]).host == "127.0.0.1"
+    assert mcp_server.parse_args(["--http", "--host", "10.0.0.5"]).host == "10.0.0.5"

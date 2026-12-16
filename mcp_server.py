@@ -330,8 +330,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Wishlist Tracker MCP server")
     transport = parser.add_mutually_exclusive_group()
     transport.add_argument("--stdio", action="store_true", help="Run over stdio (default)")
-    transport.add_argument("--http", action="store_true", help="Run Streamable HTTP on 127.0.0.1")
+    transport.add_argument("--http", action="store_true", help="Run Streamable HTTP (see --host)")
     parser.add_argument("--port", type=int, default=8765, help="HTTP port (default: 8765)")
+    parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="HTTP bind address (default: 127.0.0.1). Bind a private interface only, behind a "
+        "reverse proxy or tunnel that sends Host: 127.0.0.1:<port>; the token check still applies.",
+    )
     return parser.parse_args(argv)
 
 
@@ -345,7 +351,7 @@ def main(argv: list[str] | None = None) -> int:
         import uvicorn
 
         app = build_http_app(token)
-        uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="info", access_log=False)  # no access log: URLs may carry the key
+        uvicorn.run(app, host=args.host, port=args.port, log_level="info", access_log=False)  # no access log: URLs may carry the key
         return 0
 
     mcp.run(transport="stdio")
